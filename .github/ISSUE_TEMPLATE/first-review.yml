@@ -1,0 +1,70 @@
+name: Tell us about your first review
+description: You tried AndesOps on a plan and want to say how it went. It takes three minutes.
+title: "First review: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for trying AndesOps. You can answer in English or Spanish.
+
+        **This page is public.** Do not paste a plan, passwords, identifiers or names of your employer's resources.
+  - type: dropdown
+    id: use
+    attributes:
+      label: How did you run it?
+      options:
+        - On my computer
+        - GitHub Actions
+        - Azure Pipelines
+        - Another pipeline
+    validations:
+      required: true
+  - type: dropdown
+    id: tool
+    attributes:
+      label: What made the plan?
+      options:
+        - Terraform
+        - OpenTofu
+    validations:
+      required: true
+  - type: input
+    id: size
+    attributes:
+      label: What kind of change was it, and how large?
+      placeholder: "Azure, 12 changes: a new subnet and some firewall rules"
+  - type: dropdown
+    id: level
+    attributes:
+      label: Was the attention level what you expected?
+      options:
+        - "Yes"
+        - No, it was too high
+        - No, it was too low
+        - I am not sure
+    validations:
+      required: true
+  - type: textarea
+    id: missed
+    attributes:
+      label: Did it miss something that you would have checked?
+      description: This is the most valuable answer.
+  - type: textarea
+    id: noise
+    attributes:
+      label: Was any warning useless or hard to understand?
+      description: The rule number helps, such as AO-AZURE-102.
+  - type: dropdown
+    id: again
+    attributes:
+      label: Would you use it for your next change?
+      options:
+        - "Yes"
+        - Maybe
+        - "No"
+    validations:
+      required: true
+  - type: textarea
+    id: why
+    attributes:
+      label: Why?

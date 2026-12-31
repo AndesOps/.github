@@ -21,8 +21,8 @@ AndesOps helps engineers understand the potential impact of infrastructure chang
 - [x] Let teams mark what is critical.
 - [ ] Validate large plans and other Azure services.
 - [x] Detect settings that a change weakens, such as open ports, without exposing values.
-- [ ] Detect smaller sizes and capacity.
-- [ ] Follow DNS, peerings and load balancers to what is critical.
+- [x] Detect smaller sizes and capacity.
+- [x] Follow DNS, peerings and load balancers to what is critical.
 
 ## Phase 3 — Pipeline integration
 
@@ -33,7 +33,8 @@ AndesOps helps engineers understand the potential impact of infrastructure chang
 - [x] Publish guides for users.
 - [ ] Publish the package on PyPI.
 - [ ] Test the Azure DevOps template in a real organization and release it.
-- [ ] Validate OpenTofu and other Terraform versions.
+- [x] Read plans made by OpenTofu.
+- [ ] Validate OpenTofu with Azure, and other Terraform versions.
 - [ ] Define a stable output contract.
 
 ## What decides the order
