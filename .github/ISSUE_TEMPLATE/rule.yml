@@ -1,0 +1,44 @@
+name: A rule is wrong or missing
+description: A warning should not appear, a risk was not reported, or its level is wrong.
+title: "Rule: "
+body:
+  - type: markdown
+    attributes:
+      value: |
+        **This page is public.** Use an invented example. Do not paste a real plan, passwords, identifiers or names of your employer's resources. English or Spanish.
+  - type: dropdown
+    id: problem
+    attributes:
+      label: What is wrong?
+      options:
+        - A risk was not reported
+        - A warning should not appear
+        - The level is too high
+        - The level is too low
+        - The explanation is not clear
+    validations:
+      required: true
+  - type: input
+    id: rule
+    attributes:
+      label: Rule, if there is one
+      placeholder: AO-AZURE-102
+  - type: textarea
+    id: change
+    attributes:
+      label: What changes in the plan?
+      description: The type of the resource, and the setting before and after.
+      placeholder: "azurerm_storage_account: min_tls_version goes from TLS1_2 to TLS1_0"
+    validations:
+      required: true
+  - type: textarea
+    id: expected
+    attributes:
+      label: What should AndesOps say, and why?
+    validations:
+      required: true
+  - type: input
+    id: version
+    attributes:
+      label: Version of AndesOps
+      placeholder: v0.1.0-alpha.6
