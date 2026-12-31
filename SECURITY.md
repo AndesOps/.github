@@ -4,7 +4,7 @@ AndesOps is in early development. Supported versions and response-time commitmen
 
 ## Reporting a vulnerability
 
-If the affected repository offers GitHub private vulnerability reporting, use its **Security** tab and the **Report a vulnerability** option. For issues that affect the private core, do not publish exploit details in this public repository.
+If the affected repository offers GitHub private vulnerability reporting, use its **Security** tab and the **Report a vulnerability** option. Do not publish exploit details in a public issue.
 
 If private reporting is not available, contact an AndesOps maintainer through an available private channel. If you cannot establish private contact, a public issue may request a private reporting channel without including vulnerability details, affected identifiers or reproduction payloads.
 

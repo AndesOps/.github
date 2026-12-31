@@ -1,37 +1,43 @@
 # Roadmap
 
-AndesOps aims to help engineers understand the potential operational impact of infrastructure changes before deployment. The initial scope is intentionally narrow. Milestones below are goals, not commitments or claims of completed functionality.
+AndesOps helps engineers understand the potential impact of infrastructure changes before deployment. The scope is intentionally narrow. Pending items are goals, not commitments.
 
 ## Phase 1 — Offline change analysis
 
-- [ ] Validate Terraform plan JSON input and handle unsupported or incomplete plans explicitly.
-- [ ] Classify resource creation, updates, deletion and replacement.
-- [ ] Produce deterministic summaries and distinguish missing evidence from confirmed findings.
-- [ ] Verify behavior using synthetic fixtures and plans generated in authorized lab environments.
-- [ ] Review security, licensing and public release readiness.
-
-**Exit criteria:** repeatable tests, documented input limits and error behavior, verified example plans, and an explicit decision on first public release.
+- [x] Validate Terraform plan JSON and handle unsupported or incomplete plans explicitly.
+- [x] Classify creation, updates, deletion and replacement.
+- [x] Produce deterministic summaries that separate missing evidence from findings.
+- [x] Verify behavior with synthetic fixtures and with plans generated in a lab.
+- [x] Publish installable alpha versions.
+- [ ] Decide on a software license.
 
 ## Phase 2 — Dependency-aware impact
 
-- [ ] Evaluate Terraform plan/configuration evidence for resource relationships.
-- [ ] Distinguish explicit relationships, inferred dependencies and unknowns.
-- [ ] Explore Azure-first operational impact cases, such as network and service connectivity changes.
-- [ ] Validate findings against known lab scenarios and document false positives and blind spots.
-
-**Exit criteria:** reproducible impact examples with traceable evidence, documented limitations and tests for incomplete dependency data.
+- [x] Find relationships across modules and instances, and in the prior state.
+- [x] Separate explicit, inferred and unknown dependencies.
+- [x] Order changes by the attention they need, with published rules.
+- [x] Add rules for Azure data, network, access and locks.
+- [ ] Analyze moved resources.
+- [ ] Validate large plans and other Azure services.
+- [ ] Evaluate a few dangerous settings, such as open ports, without exposing values.
 
 ## Phase 3 — Pipeline integration
 
-- [ ] Define a stable CLI and machine-readable output contract.
-- [ ] Provide documented gate behavior and exit codes.
-- [ ] Demonstrate integration with GitHub Actions and Azure DevOps in lab repositories.
-- [ ] Assess feedback from prospective users before expanding integrations.
+- [x] Provide documented gates and exit codes.
+- [x] Let teams define a policy with expiring exceptions.
+- [x] Demonstrate GitHub Actions with Azure and manual approval.
+- [ ] Publish a reusable GitHub Action that comments on pull requests.
+- [ ] Publish the package on PyPI.
+- [ ] Demonstrate Azure DevOps.
+- [ ] Validate OpenTofu and other Terraform versions.
+- [ ] Define a stable output contract.
 
-**Exit criteria:** repeatable pipeline demonstrations, clear configuration, privacy and failure-mode documentation.
+## What decides the order
+
+Feedback from engineers who try it on their own plans. No external user has validated AndesOps yet, and that comes before adding more rules.
 
 ## Deferred exploration
 
-Live Azure discovery, broader cloud coverage, Kubernetes and GitOps integration, hosted APIs, dashboards and predictive models are future possibilities, not current commitments. New repositories should be introduced only when a component has a clear independent lifecycle or user need.
+Live Azure discovery, other clouds, Kubernetes, hosted APIs, dashboards and predictive models are possibilities, not commitments.
 
-AndesOps will not claim to predict incidents or guarantee deployment safety without appropriate evidence and validation.
+AndesOps will not claim to predict incidents or guarantee deployment safety.

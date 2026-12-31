@@ -2,34 +2,60 @@
 
 **Understand the impact before you deploy.**
 
-AndesOps is an early-stage infrastructure intelligence initiative founded in Peru, with an international scope. We aim to help DevOps, SRE and platform engineering teams reason about infrastructure changes before deployment.
+AndesOps reads a Terraform plan and tells you what changes, what depends on it and what to check before approving. It runs locally or in a pipeline, offline, without cloud credentials.
 
-## Why AndesOps?
+Renaming a virtual network looks like a one-word change. Terraform summarizes it as `4 to add, 4 to destroy`. This is part of what AndesOps reported for that plan on a real Azure lab network:
 
-Infrastructure-as-code plans tell engineers what will change. Understanding how those changes might affect dependent resources, services and operational reliability is a separate challenge.
+```text
+  Overall attention: HIGH
+  Changes: 2 high, 2 medium, 0 low
 
-Our goal is to make that risk easier to review using evidence, explainable findings and explicit uncertainty.
+HIGH
+  - azurerm_virtual_network.lab: replace (delete first)
+    Will be replaced and 3 resources depend on it. [AO-RISK-001]
+    Cause: name cannot be changed in place.
+    Check: Review the resources that depend on it and plan for their interruption.
+```
 
-## What we are building
+## Try it
 
-- **Change analysis:** identify proposed resource creation, updates, deletion and replacement from Terraform plan JSON.
-- **Impact analysis:** investigate dependencies and potentially affected resources.
-- **Decision support:** explain risk and uncertainty without claiming to guarantee deployment safety.
-- **CI/CD integration:** provide machine-readable results and configurable gates for infrastructure workflows.
+Requires Python 3.12 or later and a plan from Terraform.
 
-Our first target is local, offline Terraform plan analysis, with Azure scenarios as the initial focus. Dependency analysis and CI/CD integrations are planned capabilities.
+```bash
+python3 -m venv .venv && source .venv/bin/activate
+pip install https://github.com/AndesOps/andesops/releases/download/v0.1.0-alpha.4/andesops-0.1.0a4-py3-none-any.whl
 
-## Project status
+terraform plan -out=tfplan
+terraform show -json tfplan > plan.json
+andesops scan --plan plan.json --format text --include-addresses
+```
 
-AndesOps is under early development. The core implementation is currently private; there is no public installation, stable release or production-readiness claim yet. We intend to publish an open-source core after the initial validation and licensing decisions are complete.
+Plans can contain secrets. Do not publish or commit `tfplan` or `plan.json`.
 
-## Get involved
+## What it does
 
-We welcome feedback about infrastructure change review, operational risks and reproducible lab scenarios.
+- **Attention:** orders changes as high, medium or low with [published rules](https://github.com/AndesOps/andesops/blob/main/docs/risk-assessment.md), and gives the reason, the cause and what to check.
+- **Dependencies:** follows references across modules, `count`, `for_each` and the prior state in the plan.
+- **Azure:** has specific rules for resources that hold data, control traffic or grant access.
+- **Pipelines:** can block a change by level or with a [team policy](https://github.com/AndesOps/andesops/blob/main/docs/policy.md). See a [complete example](https://github.com/AndesOps/andesops-labs/tree/main/azure) with GitHub Actions, Azure and manual approval.
 
+## What it does not do
+
+It does not predict outages or certify that a change is safe. It sees only what is in the plan: not resources created by hand or by another configuration, and not whether the content of a rule is correct. When evidence is missing, attention goes up.
+
+## Status
+
+Alpha. Tested with Terraform 1.10.5, local resources and a small Azure network. Interfaces can change between versions, and no software license has been chosen yet.
+
+## Tell us what you think
+
+The most useful contribution now is trying it on a plan of your own and telling us what was wrong, missing or noisy.
+
+- [Give feedback](https://github.com/AndesOps/.github/issues)
 - [Roadmap](https://github.com/AndesOps/.github/blob/HEAD/ROADMAP.md)
 - [Contribution guidelines](https://github.com/AndesOps/.github/blob/HEAD/CONTRIBUTING.md)
-- [Community feedback](https://github.com/AndesOps/.github/issues)
 - [Security reporting](https://github.com/AndesOps/.github/blob/HEAD/SECURITY.md)
 
-Please use synthetic or sanitized examples. Never share credentials, private infrastructure plans or employer-owned material.
+Please use synthetic or sanitized examples. Never share credentials, private plans or employer-owned material.
+
+Founded in Peru, with an international scope.

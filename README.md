@@ -17,4 +17,4 @@ The [organization profile](profile/README.md) describes our mission and current 
 
 GitHub can use eligible community health files and templates in this public repository as defaults for AndesOps repositories that do not provide their own equivalents. Repository-specific instructions take precedence.
 
-The core project remains private during initial development. No software license or public distribution rights are granted by this repository's existence. Licensing and public release remain separate decisions.
+The core project is public in [andesops](https://github.com/AndesOps/andesops), with alpha versions available. No software license has been chosen yet, and the public availability of a repository does not grant one.
