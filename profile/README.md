@@ -1,15 +1,26 @@
-# AndesOps
+<p align="center">
+  <img src="https://raw.githubusercontent.com/AndesOps/.github/HEAD/assets/banner.svg" alt="AndesOps: infrastructure change intelligence for Terraform" width="100%">
+</p>
 
-**Understand the impact before you deploy.**
+<p align="center">
+  <a href="https://github.com/AndesOps/andesops-docs/blob/main/docs/getting-started.md"><b>Try it in 5 minutes</b></a> ·
+  <a href="https://github.com/AndesOps/andesops-docs">Guides</a> ·
+  <a href="https://github.com/AndesOps/andesops-action">GitHub Action</a> ·
+  <a href="https://github.com/AndesOps/.github/blob/HEAD/ROADMAP.md">Roadmap</a> ·
+  <a href="https://github.com/AndesOps/.github/issues">Feedback</a>
+</p>
 
-AndesOps reads a Terraform plan and tells you what changes, what depends on it and what to check before approving. It runs locally or in a pipeline, offline, without cloud credentials.
+# Understand the impact before you deploy
 
-Renaming a virtual network looks like a one-word change. Terraform summarizes it as `4 to add, 4 to destroy`. This is part of what AndesOps reported for that plan on a real Azure lab network:
+AndesOps reads a Terraform plan and tells you **what changes, what depends on it and what to check**
+before you approve it. It runs on your computer or in your pipeline, offline and without cloud
+credentials.
+
+Renaming a virtual network looks like a one-word change. Terraform summarizes it as
+`4 to add, 4 to destroy`. This is part of what AndesOps said about that change in a real Azure
+network:
 
 ```text
-  Overall attention: HIGH
-  Changes: 2 high, 2 medium, 0 low
-
 HIGH
   - azurerm_virtual_network.lab: replace (delete first)
     Will be replaced and 3 resources depend on it. [AO-RISK-001]
@@ -17,45 +28,52 @@ HIGH
     Check: Review the resources that depend on it and plan for their interruption.
 ```
 
-## Try it
-
-Requires Python 3.12 or later and a plan from Terraform.
-
-```bash
-python3 -m venv .venv && source .venv/bin/activate
-pip install https://github.com/AndesOps/andesops/releases/download/v0.1.0-alpha.4/andesops-0.1.0a4-py3-none-any.whl
-
-terraform plan -out=tfplan
-terraform show -json tfplan > plan.json
-andesops scan --plan plan.json --format text --include-addresses
-```
-
-Plans can contain secrets. Do not publish or commit `tfplan` or `plan.json`.
-
 ## What it does
 
-- **Attention:** orders changes as high, medium or low with [published rules](https://github.com/AndesOps/andesops/blob/main/docs/risk-assessment.md), and gives the reason, the cause and what to check.
-- **Dependencies:** follows references across modules, `count`, `for_each` and the prior state in the plan.
-- **Azure:** has specific rules for resources that hold data, control traffic or grant access.
-- **Pipelines:** can block a change by level or with a [team policy](https://github.com/AndesOps/andesops/blob/main/docs/policy.md). See a [complete example](https://github.com/AndesOps/andesops-labs/tree/main/azure) with GitHub Actions, Azure and manual approval.
+| | |
+| --- | --- |
+| 🔎 **Orders the changes** | High, medium or low, with [published rules](https://github.com/AndesOps/andesops/blob/main/docs/risk-assessment.md), the cause and what to check |
+| 🔗 **Follows the dependencies** | Across modules, `count`, `for_each`, moved resources and the prior state |
+| ☁️ **Knows Azure** | Lost data, open ports, public access, weaker encryption, shorter backups and deleted protections |
+| 🛡️ **Applies your policy** | What is critical, what is always blocked and which exceptions are accepted until a date |
+| 💬 **Comments in pull requests** | With one step in GitHub Actions |
+
+## Our repositories
+
+```mermaid
+flowchart TD
+    E["andesops<br>engine and rules"] --> A["andesops-action<br>GitHub"]
+    E --> D["andesops-azure-devops<br>Azure Repos"]
+    E --> L["andesops-labs<br>real plans"]
+```
+
+| Repository | What it is | Status |
+| --- | --- | --- |
+| [andesops](https://github.com/AndesOps/andesops) | The engine and the rules | Alpha |
+| [andesops-action](https://github.com/AndesOps/andesops-action) | Comments the review in GitHub pull requests | Alpha |
+| [andesops-azure-devops](https://github.com/AndesOps/andesops-azure-devops) | The same for Azure Repos | Not tested in a real organization yet |
+| [andesops-labs](https://github.com/AndesOps/andesops-labs) | Real plans, and a complete pipeline for Azure | Working |
+| [andesops-docs](https://github.com/AndesOps/andesops-docs) | Guides for users | Working |
 
 ## What it does not do
 
-It does not predict outages or certify that a change is safe. It sees only what is in the plan: not resources created by hand or by another configuration, and not whether the content of a rule is correct. When evidence is missing, attention goes up.
+It does not predict outages or certify that a change is safe. It sees only what is in the plan: not
+resources created by hand or by another configuration. When it notices that evidence is missing,
+attention goes up. There is no artificial intelligence: the same plan always gives the same review.
 
 ## Status
 
-Alpha. Tested with Terraform 1.10.5, local resources and a small Azure network. Interfaces can change between versions, and no software license has been chosen yet.
+Alpha. Tested with Terraform 1.10.5, local resources and a small Azure network. Interfaces can
+change between versions, and no software license has been chosen yet.
 
 ## Tell us what you think
 
-The most useful contribution now is trying it on a plan of your own and telling us what was wrong, missing or noisy.
+The most useful contribution now is to try it on a plan of your own and tell us what was wrong,
+missing or noisy. [Give feedback](https://github.com/AndesOps/.github/issues), in English or
+Spanish.
 
-- [Give feedback](https://github.com/AndesOps/.github/issues)
-- [Roadmap](https://github.com/AndesOps/.github/blob/HEAD/ROADMAP.md)
-- [Contribution guidelines](https://github.com/AndesOps/.github/blob/HEAD/CONTRIBUTING.md)
-- [Security reporting](https://github.com/AndesOps/.github/blob/HEAD/SECURITY.md)
+Please use synthetic or sanitized examples. Never share credentials, private plans or material of
+your employer. See the [contribution guidelines](https://github.com/AndesOps/.github/blob/HEAD/CONTRIBUTING.md)
+and how to [report a security problem](https://github.com/AndesOps/.github/blob/HEAD/SECURITY.md).
 
-Please use synthetic or sanitized examples. Never share credentials, private plans or employer-owned material.
-
-Founded in Peru, with an international scope.
+<p align="center"><sub>Founded in Peru 🇵🇪, with an international scope.</sub></p>
