@@ -17,18 +17,22 @@ AndesOps helps engineers understand the potential impact of infrastructure chang
 - [x] Separate explicit, inferred and unknown dependencies.
 - [x] Order changes by the attention they need, with published rules.
 - [x] Add rules for Azure data, network, access and locks.
-- [ ] Analyze moved resources.
+- [x] Follow moved resources.
+- [x] Let teams mark what is critical.
 - [ ] Validate large plans and other Azure services.
-- [ ] Evaluate a few dangerous settings, such as open ports, without exposing values.
+- [x] Detect settings that a change weakens, such as open ports, without exposing values.
+- [ ] Detect smaller sizes and capacity.
+- [ ] Follow DNS, peerings and load balancers to what is critical.
 
 ## Phase 3 — Pipeline integration
 
 - [x] Provide documented gates and exit codes.
 - [x] Let teams define a policy with expiring exceptions.
 - [x] Demonstrate GitHub Actions with Azure and manual approval.
-- [ ] Publish a reusable GitHub Action that comments on pull requests.
+- [x] Publish a reusable GitHub Action that comments on pull requests.
+- [x] Publish guides for users.
 - [ ] Publish the package on PyPI.
-- [ ] Demonstrate Azure DevOps.
+- [ ] Test the Azure DevOps template in a real organization and release it.
 - [ ] Validate OpenTofu and other Terraform versions.
 - [ ] Define a stable output contract.
 
