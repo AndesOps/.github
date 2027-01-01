@@ -10,6 +10,12 @@ AndesOps is currently a founder-led initiative maintained by its founding owner,
 
 Membership, contribution and maintainer access are distinct. Contributions do not automatically grant write access.
 
+## Community membership
+
+Anyone interested in AndesOps can [request an invitation](https://github.com/AndesOps/.github/issues/new?template=join-community.yml) using their public name and optional context. Requests are public; do not include private information. Organization membership is not required to contribute.
+
+The owner reviews requests and, when approved, invites the GitHub account that opened the issue through the organization's People settings. New members receive the member role, not maintainer or owner access. Once an invitation is sent, the owner comments on the issue and closes it; membership becomes active only after the applicant accepts the invitation. Declined requests are closed with a brief explanation where appropriate.
+
 ## Decisions
 
 Changes should be traceable through an issue or pull request. Substantial changes to architecture, risk scoring, compatibility, security, governance or licensing require an explicit recorded decision and rationale. Technical decisions should include relevant alternatives, trade-offs and validation evidence.
