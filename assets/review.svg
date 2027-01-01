@@ -1,0 +1,14 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 364" role="img" aria-label="A review of AndesOps in a terminal" font-family="ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="17">
+  <rect width="1120" height="364" rx="12" fill="#0b1f2a"/>
+  <path d="M0 40 V12 A12 12 0 0 1 12 0 H1108 A12 12 0 0 1 1120 12 V40 Z" fill="#134152"/>
+  <circle cx="26" cy="20" r="6" fill="#f28c38"/><circle cx="48" cy="20" r="6" fill="#c9dde2"/><circle cx="70" cy="20" r="6" fill="#1f8a86"/>
+  <text x="28" y="72" fill="#8fb6c0" xml:space="preserve">$ andesops scan --plan plan.json --format text --include-addresses</text>
+  <text x="28" y="120" fill="#e8f1f2" xml:space="preserve">AndesOps change review</text>
+  <text x="28" y="168" fill="#e8f1f2" xml:space="preserve">  Overall attention: HIGH</text>
+  <text x="28" y="192" fill="#e8f1f2" xml:space="preserve">  Changes: 2 high, 2 medium, 0 low</text>
+  <text x="28" y="240" fill="#ff9b6a" xml:space="preserve">HIGH</text>
+  <text x="28" y="264" fill="#ffffff" xml:space="preserve">  - azurerm_virtual_network.lab: replace (delete first)</text>
+  <text x="28" y="288" fill="#e8f1f2" xml:space="preserve">    Will be replaced and 3 resources depend on it. [AO-RISK-001]</text>
+  <text x="28" y="312" fill="#9fd8cf" xml:space="preserve">    Cause: name cannot be changed in place.</text>
+  <text x="28" y="336" fill="#9fd8cf" xml:space="preserve">    Check: Review the resources that depend on it and plan for their interruption.</text>
+</svg>
