@@ -31,7 +31,7 @@ AndesOps helps engineers understand the potential impact of infrastructure chang
 - [x] Demonstrate GitHub Actions with Azure and manual approval.
 - [x] Publish a reusable GitHub Action that comments on pull requests.
 - [x] Publish guides for users.
-- [ ] Publish the package on PyPI.
+- [x] Publish the package on PyPI.
 - [ ] Test the Azure DevOps template in a real organization and release it.
 - [x] Read plans made by OpenTofu.
 - [ ] Validate OpenTofu with Azure, and other Terraform versions.

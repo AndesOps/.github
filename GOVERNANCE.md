@@ -6,6 +6,7 @@ AndesOps is currently a founder-led initiative maintained by its founding owner,
 
 - **Owner:** maintains organization settings, repository access, release and licensing decisions, and project direction.
 - **Maintainers:** when appointed, review changes, triage issues and maintain their assigned repositories within the permissions granted by the owner.
+- **Members:** join through the [community form](https://github.com/AndesOps/community) and agree to follow the code of conduct. Invitations are automatic. Members have no write access, and membership is not an endorsement.
 - **Contributors:** propose improvements, report issues and submit changes through the documented contribution process.
 
 Membership, contribution and maintainer access are distinct. Contributions do not automatically grant write access.
