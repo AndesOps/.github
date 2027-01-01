@@ -9,7 +9,7 @@ AndesOps helps engineers understand the potential impact of infrastructure chang
 - [x] Produce deterministic summaries that separate missing evidence from findings.
 - [x] Verify behavior with synthetic fixtures and with plans generated in a lab.
 - [x] Publish installable alpha versions.
-- [ ] Decide on a software license.
+- [x] Publish the project under the Apache License 2.0.
 
 ## Phase 2 — Dependency-aware impact
 

@@ -64,7 +64,8 @@ attention goes up. There is no artificial intelligence: the same plan always giv
 ## Status
 
 Alpha. Tested with Terraform 1.10.5, local resources and a small Azure network. Interfaces can
-change between versions, and no software license has been chosen yet.
+change between versions. It is open source, under the
+[Apache License 2.0](https://github.com/AndesOps/.github/blob/main/LICENSE).
 
 ## Tell us what you think
 
