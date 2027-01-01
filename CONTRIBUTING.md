@@ -4,7 +4,7 @@ Thank you for your interest in infrastructure change intelligence.
 
 ## Start with the current scope
 
-The core implementation is public in [andesops](https://github.com/AndesOps/andesops), in alpha. The most useful contribution now is trying it on a plan of your own and reporting what was wrong, missing or noisy. Open an issue before proposing code, because no software license has been chosen yet.
+The core implementation is public in [andesops](https://github.com/AndesOps/andesops), in alpha. The most useful contribution now is trying it on a plan of your own and reporting what was wrong, missing or noisy. Open an issue before proposing a large change.
 
 1. Read the [roadmap](ROADMAP.md) and [code of conduct](CODE_OF_CONDUCT.md).
 2. Search existing issues to avoid duplicates.
@@ -22,7 +22,7 @@ The core implementation is public in [andesops](https://github.com/AndesOps/ande
 - Distinguish observed facts, inferred impact and unknowns.
 - Do not add dependencies or integrations without a clear need.
 - Never include secrets, real cloud plans, production identifiers, proprietary code or confidential employer material.
-- Only submit material you are authorized to share. Do not assume a public issue or contribution transfers ownership or grants a software license.
+- Only submit material you are authorized to share. Contributions are published under the Apache License 2.0 of the repository, and you keep your rights over them.
 
 Respect repository-specific contribution and licensing instructions. The project maintainer may defer proposals that expand the scope before core validation.
 

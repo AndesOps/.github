@@ -20,4 +20,4 @@ with the [guides](https://github.com/AndesOps/andesops-docs) or the
 GitHub uses these documents and templates in every AndesOps repository that does not have its own.
 The instructions of each repository come first.
 
-No software license has been chosen yet. A public repository does not grant one.
+Every AndesOps repository uses the [Apache License 2.0](LICENSE).
