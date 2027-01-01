@@ -7,6 +7,7 @@
   <a href="https://github.com/AndesOps/andesops-docs">Guides</a> ·
   <a href="https://github.com/AndesOps/andesops-action">GitHub Action</a> ·
   <a href="https://github.com/AndesOps/.github/blob/HEAD/ROADMAP.md">Roadmap</a> ·
+  <a href="https://github.com/AndesOps/.github/issues/new?template=join-community.yml">Join AndesOps</a> ·
   <a href="https://github.com/AndesOps/.github/issues">Feedback</a>
 </p>
 
@@ -66,6 +67,10 @@ attention goes up. There is no artificial intelligence: the same plan always giv
 Alpha. Tested with Terraform 1.10.5, local resources and a small Azure network. Interfaces can
 change between versions. It is open source, under the
 [Apache License 2.0](https://github.com/AndesOps/.github/blob/main/LICENSE).
+
+## Join the community
+
+Want to be part of AndesOps? [Request an invitation](https://github.com/AndesOps/.github/issues/new?template=join-community.yml) with your name and, optionally, a short introduction. You can contribute without joining the organization.
 
 ## Tell us what you think
 
